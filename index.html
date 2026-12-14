@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d18" />
+    <meta name="description" content="Run faster than the storm in THE FLASH: SPEED FORCE." />
+    <title>THE FLASH — SPEED FORCE</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="The Flash Speed Force home"><span class="bolt">ϟ</span><span>DC<span class="brand-muted"> / SPEED FORCE</span></span></a>
+        <div class="top-status"><span class="live-dot"></span> CENTRAL CITY // LIVE</div>
+        <button id="soundBtn" class="sound-btn" aria-label="Toggle sound">SOUND: ON</button>
+      </header>
+      <section class="hud" aria-live="polite">
+        <div class="hud-cell"><span class="hud-label">DISTANCE</span><strong id="distance">0000<span>m</span></strong></div>
+        <div class="hud-cell"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
+        <div class="hud-cell speed-cell"><span class="hud-label">VELOCITY</span><strong id="speed">320<span> km/h</span></strong></div>
+      </section>
+      <div class="speed-lines"></div>
+      <section id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE FASTEST MAN ALIVE <span class="eyebrow-line"></span></div>
+          <div class="title-wrap"><div class="title-kicker">ENTER THE</div><h1> SPEED<br><em>FORCE</em><span class="title-bolt">ϟ</span></h1></div>
+          <p class="intro">Central City needs you. Hit the streets, dodge the chaos, and push beyond the limits of time.</p>
+          <button id="startBtn" class="start-btn"><span>INITIALIZE RUN</span><b>↗</b></button>
+          <div class="controls">
+            <div><kbd>←</kbd><kbd>→</kbd><span>CHANGE LANES</span></div>
+            <div><kbd>SPACE</kbd><span>JUMP</span></div>
+            <div><kbd>↓</kbd><span>SLIDE</span></div>
+          </div>
+          <div class="panel-foot">A SPEED FORCE EXPERIENCE <span>01 / 01</span></div>
+        </div>
+      </section>
+      <section id="gameOver" class="overlay hidden">
+        <div class="panel result-panel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> RUN TERMINATED <span class="eyebrow-line"></span></div>
+          <div class="title-wrap"><div class="title-kicker">THE CITY STILL NEEDS YOU</div><h1>RUN<br><em>ENDED</em></h1></div>
+          <div class="result-stats"><div><span>DISTANCE</span><strong id="finalDistance">0 m</strong></div><div><span>FINAL SCORE</span><strong id="finalScore">0</strong></div></div>
+          <button id="restartBtn" class="start-btn"><span>RUN IT BACK</span><b>↻</b></button>
+          <div class="panel-foot">THE SPEED FORCE NEVER STOPS <span>ϟ</span></div>
+        </div>
+      </section>
+      <div class="bottom-hint"><span class="hint-key">W</span><span class="hint-key">A</span><span class="hint-key">S</span><span class="hint-key">D</span><span>OR ARROW KEYS TO MOVE</span><i></i><span>SPACE TO JUMP</span></div>
+      <div id="toast" class="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
