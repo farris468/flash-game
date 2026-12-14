@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+:root{font-family:'Rajdhani',sans-serif;color:#f6f7fb;background:#090d18;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html,body,#app{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#090d18}
+#game{position:absolute;inset:0}
+#game canvas{display:block;width:100%;height:100%}
+.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,16,.66),transparent 25%,transparent 64%,rgba(5,8,16,.75)),radial-gradient(ellipse at center,transparent 42%,rgba(3,6,13,.48) 100%)}
+.topbar{position:absolute;top:0;left:0;right:0;height:78px;padding:0 5.3vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(4,7,14,.5),transparent)}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:2px}
+.bolt{font-size:32px;color:#ff334b;text-shadow:0 0 18px #ff334b}
+.brand-muted{color:#a9b1c1;font-weight:600}
+.top-status{font:700 11px 'Rajdhani',sans-serif;letter-spacing:2px;color:#bdc7d7}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff304b;margin-right:9px;box-shadow:0 0 12px #ff304b}
+.sound-btn{border:1px solid rgba(255,255,255,.22);background:rgba(8,12,22,.4);color:#e5e9f0;padding:9px 13px;font:700 10px 'Rajdhani';letter-spacing:1.8px;cursor:pointer}
+.hud{position:absolute;top:103px;left:5.3vw;display:flex;gap:35px}
+.hud-cell{display:flex;flex-direction:column;gap:2px}
+.hud-label{font:700 9px 'Rajdhani';letter-spacing:2.4px;color:#aeb9cb}
+.hud-cell strong{font:800 30px 'Barlow Condensed';letter-spacing:1px;color:#fff;text-shadow:0 0 15px rgba(255,255,255,.15)}
+.hud-cell strong span{font:600 12px 'Rajdhani';color:#ff5365;margin-left:3px}
+.speed-cell strong{color:#ff5365}
+.speed-lines{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(170deg,transparent 0 75px,rgba(255,62,82,.1) 76px 78px,transparent 79px 145px);mix-blend-mode:screen;animation:speed 1.5s linear infinite}
+@keyframes speed{from{transform:translateY(-50px)}to{transform:translateY(50px)}}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:80px 9vw 50px 20px;background:linear-gradient(90deg,rgba(5,8,15,.05),rgba(5,8,15,.12) 40%,rgba(5,8,15,.74) 72%,rgba(5,8,15,.86));transition:opacity .45s,visibility .45s}
+.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.panel{width:min(440px,42vw);position:relative;padding:30px 0 18px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#ff5365;font:700 10px 'Rajdhani';letter-spacing:3px;margin-bottom:25px}
+.eyebrow-line{height:1px;width:27px;background:#ff4056}
+.title-wrap{position:relative}
+.title-kicker{font:700 11px 'Rajdhani';letter-spacing:5px;color:#c3ccdb;margin-bottom:7px}
+h1{margin:0;font:900 clamp(70px,8vw,112px)/.77 'Barlow Condensed',sans-serif;letter-spacing:-2px;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:#ff3a50;text-shadow:0 0 28px rgba(255,42,66,.26)}
+.title-bolt{position:absolute;right:8%;top:7px;font:900 80px 'Barlow Condensed';color:#ff304b;transform:rotate(8deg);text-shadow:0 0 30px rgba(255,40,70,.55)}
+.intro{max-width:355px;color:#b7c0d0;font:600 15px/1.55 'Rajdhani';letter-spacing:.3px;margin:27px 0 25px}
+.start-btn{width:100%;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border:0;background:#e92840;color:white;font:800 12px 'Rajdhani';letter-spacing:3px;cursor:pointer;box-shadow:0 8px 35px rgba(235,36,62,.24);transition:transform .2s,background .2s}
+.start-btn:hover{background:#ff3d54;transform:translateY(-2px)}
+.start-btn b{font-size:22px;font-weight:500}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+.controls>div{display:flex;align-items:center;gap:5px;color:#b6c0d1;font:700 8px 'Rajdhani';letter-spacing:1px;white-space:nowrap}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.07);font:700 10px 'Rajdhani'}
+.panel-foot{margin-top:33px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;color:#758094;font:700 8px 'Rajdhani';letter-spacing:2px}
+.result-panel{width:min(420px,42vw)}
+.result-stats{display:flex;gap:40px;margin:28px 0}
+.result-stats div{display:flex;flex-direction:column;gap:4px}
+.result-stats span{font:700 9px 'Rajdhani';letter-spacing:2px;color:#9da9bd}
+.result-stats strong{font:800 28px 'Barlow Condensed'}
+.bottom-hint{position:absolute;bottom:27px;left:5.3vw;display:flex;align-items:center;gap:7px;color:#aeb9cb;font:700 9px 'Rajdhani';letter-spacing:1.5px}
+.hint-key{width:19px;height:19px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(5,8,16,.45);font-size:9px;color:#fff}
+.bottom-hint i{width:3px;height:3px;border-radius:50%;background:#ff4056;margin:0 8px}
+.toast{position:absolute;left:50%;bottom:72px;transform:translate(-50%,10px);opacity:0;padding:9px 15px;background:rgba(10,15,26,.86);border:1px solid rgba(255,64,86,.5);color:#ff7180;font:700 10px 'Rajdhani';letter-spacing:2px;transition:.25s;pointer-events:none}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.topbar{height:60px;padding:0 18px}.top-status{display:none}.hud{top:76px;left:18px;gap:18px}.hud-cell strong{font-size:24px}.overlay{justify-content:center;padding:75px 24px 70px;background:linear-gradient(90deg,rgba(5,8,15,.56),rgba(5,8,15,.72))}.panel,.result-panel{width:min(420px,100%)}h1{font-size:clamp(66px,18vw,96px)}.title-bolt{right:2%;font-size:65px}.controls{flex-wrap:wrap;justify-content:flex-start}.bottom-hint{left:18px;right:18px;bottom:17px;gap:5px;font-size:8px}.bottom-hint i{margin:0 3px}.intro{font-size:14px}.panel-foot{margin-top:23px}}
+@media(max-height:650px){.panel{padding-top:5px}.eyebrow{margin-bottom:14px}h1{font-size:70px}.intro{margin:18px 0}.controls{margin-top:16px}.panel-foot{margin-top:18px}}
