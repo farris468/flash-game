@@ -1,0 +1,39 @@
+name: Save deployed Flash Open World
+
+'on':
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  save-game:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download the live game and original models
+        env:
+          BASE_URL: https://flash-open-world-farrismureithi-6077.vercel.app
+        run: |
+          set -euo pipefail
+          mkdir -p flash-open-world/src flash-open-world/models
+          curl -fLsS "$BASE_URL/" -o flash-open-world/index.html
+          curl -fLsS "$BASE_URL/src/main.js" -o flash-open-world/src/main.js
+          curl -fLsS "$BASE_URL/src/style.css" -o flash-open-world/src/style.css
+          curl -fLsS "$BASE_URL/models/city_pack_7.glb" -o flash-open-world/models/city_pack_7.glb
+          curl -fLsS "$BASE_URL/models/the_flash.glb" -o flash-open-world/models/the_flash.glb
+          test -s flash-open-world/models/city_pack_7.glb
+          test -s flash-open-world/models/the_flash.glb
+      - name: Commit the game files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flash-open-world/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save deployed Flash Open World game and original models"
+            git push
+          fi
